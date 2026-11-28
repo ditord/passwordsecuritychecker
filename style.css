@@ -310,6 +310,7 @@ body {
   font-weight    : 500;
   cursor         : pointer;
   white-space    : nowrap;
+  text-decoration: none;
 }
 
 .btn:hover { background: var(--soft); }
