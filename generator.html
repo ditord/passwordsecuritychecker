@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="hy" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Գաղտնաբառերի գեներատոր | CyberHUB</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+  <div class="container">
+    <p class="nav">
+      <span>
+        <a href="index.html" class="button">Ստուգիչ</a>
+        <a href="generator.html" class="button current">Գեներատոր</a>
+      </span>
+      <span>
+        <a href="generator-en.html" class="button">En</a>
+        <a href="generator.html" class="button">Am</a>
+      </span>
+    </p>
+
+    <div class="logo">
+      <img src="cyberhubamlogo.jpg" alt="CyberHUB">
+    </div>
+    <h1 class="title">Գաղտնաբառերի գեներատոր</h1>
+    <form id="password-form" class="generator">
+      <label for="password-length">Գաղտնաբառի երկարությունը՝</label>
+      <input type="number" id="password-length" name="password-length" min="8" max="128" value="16" required>
+
+      <fieldset>
+        <legend>Նշանների տիպերը՝</legend>
+        <label><input type="checkbox" id="include-uppercase" checked> Մեծատառ</label>
+        <label><input type="checkbox" id="include-lowercase" checked> Փոքրատառ</label>
+        <label><input type="checkbox" id="include-digits" checked> Թիվ</label>
+        <label><input type="checkbox" id="include-symbols" checked> Սիմվոլ</label>
+      </fieldset>
+
+      <button type="submit" class="button">Գեներացնել գաղտնաբառը</button>
+      <p id="form-error" class="form-error"></p>
+    </form>
+
+    <div class="result">
+      <code id="password-display"></code>
+      <button id="copy-password" class="button" style="display:none">Պատճենել</button>
+    </div>
+    <p id="password-strength" class="password-strength"></p>
+  </div>
+  <script src="vendor/zxcvbn/zxcvbn.js"></script>
+  <script src="generator.js"></script>
+</body>
+
+</html>

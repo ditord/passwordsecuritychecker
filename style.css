@@ -96,6 +96,72 @@ body {
   color     : #555;
 }
 
+.nav {
+  display        : flex;
+  justify-content: space-between;
+  flex-wrap      : wrap;
+  gap            : 8px;
+}
+
+.button.current {
+  background-color: #e6e6e6;
+  border-color    : #8c8c8c;
+}
+
+form.generator {
+  display       : flex;
+  flex-direction: column;
+  gap           : 10px;
+}
+
+form.generator input[type="number"] {
+  width        : 120px;
+  padding      : 6px 10px;
+  border       : 2px solid #d3d3d3;
+  border-radius: 4px;
+  font-size    : 16px;
+}
+
+form.generator fieldset {
+  border : none;
+  display: flex;
+  gap    : 16px;
+  flex-wrap: wrap;
+}
+
+form.generator legend {
+  margin-bottom: 6px;
+}
+
+form.generator button {
+  align-self: flex-start;
+}
+
+.form-error {
+  color    : #FF4433;
+  font-size: 14px;
+}
+
+.result {
+  display    : flex;
+  align-items: center;
+  gap        : 10px;
+  margin-top : 10px;
+  flex-wrap  : wrap;
+}
+
+#password-display {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size  : 18px;
+  word-break : break-all;
+}
+
+.password-strength {
+  margin-top: 6px;
+  font-size : 13px;
+  color     : #555;
+}
+
 .button {
   display         : inline-block;
   padding         : 6px 12px;
