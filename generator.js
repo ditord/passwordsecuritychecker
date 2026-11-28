@@ -56,14 +56,23 @@ function generate(length, sets) {
 
 const form = document.getElementById("password-form"),
       lengthInput = document.getElementById("password-length"),
+      lengthValue = document.getElementById("length-value"),
       display = document.getElementById("password-display"),
+      meter = document.querySelector(".meter"),
       strength = document.getElementById("password-strength"),
       error = document.getElementById("form-error"),
       copyButton = document.getElementById("copy-password");
 
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
+// Label colours match the checker page (darker shades of the meter colours).
+const STRENGTH_COLORS = ["#ce2c31", "#cc4e00", "#946800", "#218358", "#18794e"];
+
+let copyTimer;
+
+function refresh() {
   error.textContent = "";
+  lengthValue.textContent = lengthInput.value;
+  clearTimeout(copyTimer);
+  copyButton.textContent = MSG.copy;
 
   const length = parseInt(lengthInput.value, 10);
   if (isNaN(length) || length < 8 || length > 128) {
@@ -82,22 +91,39 @@ form.addEventListener("submit", (event) => {
 
   if (sets.length === 0) {
     error.textContent = MSG.noTypes;
+    display.textContent = "";
+    meter.removeAttribute("data-score");
+    strength.textContent = "";
+    copyButton.disabled = true;
     return;
   }
 
   const password = generate(length, sets);
   display.textContent = password;
-  copyButton.textContent = MSG.copy;
-  copyButton.style.display = "inline-block";
+  copyButton.disabled = false;
 
   // Same estimator as the checker page.
-  strength.textContent = MSG.strengthLabel + MSG.strength[zxcvbn(password).score];
+  const score = zxcvbn(password).score;
+  meter.dataset.score = score;
+  strength.textContent = MSG.strengthLabel + MSG.strength[score];
+  strength.style.color = STRENGTH_COLORS[score];
+}
+
+// A new password appears on load and whenever an option changes,
+// so there is nothing to click before the first result.
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  refresh();
 });
+lengthInput.addEventListener("input", refresh);
+form.querySelectorAll('input[type="checkbox"]').forEach((box) => box.addEventListener("change", refresh));
+refresh();
 
 copyButton.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(display.textContent);
     copyButton.textContent = MSG.copied;
+    copyTimer = setTimeout(() => (copyButton.textContent = MSG.copy), 1500);
   } catch {
     // Clipboard API unavailable (e.g. plain http): select the text for manual copy.
     const range = document.createRange();

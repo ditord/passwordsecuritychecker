@@ -1,14 +1,11 @@
 <!DOCTYPE html>
-<!-- Coding by CodingLab | www.codinglabweb.com-->
 <html lang="hy" dir="ltr">
 
 <head>
   <meta charset="UTF-8">
   <title>Գաղտնաբառի ուժի չափիչ | CyberHUB</title>
-  <link rel="stylesheet" href="style.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Fontawesome CDN Link -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css?v=3">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-2YZ7RWL4Y8"></script>
   <script>
@@ -20,40 +17,46 @@
 </head>
 
 <body>
-  <div class="container">
-    <p class="nav">
-      <span>
-        <a href="index.html" class="button current">Ստուգիչ</a>
-        <a href="generator.html" class="button">Գեներատոր</a>
-      </span>
-      <span>
-        <a href="index-en.html" class="button">En</a>
-        <a href="index.html" class="button">Am</a>
-      </span>
-    </p>
-
-    <div class="logo">
-      <img src="cyberhubamlogo.jpg" alt="">
-    </div>
-    <h1 class="title">Անվտանգության չափիչ</h1>
-    <div class="input-box">
-      <i class="fas fa-eye-slash show_hide"></i>
-      <input spellcheck="false" type="password" placeholder="Մուտքագրեք գաղտնաբառը">
-    </div>
-    <div class="indicator">
-      <div class="icon-text">
-        <i class="fas fa-exclamation-circle error_icon"></i>
-        <h6 class="text"></h6>
+  <main class="container">
+    <nav class="topbar">
+      <div class="tabs">
+        <a href="index.html" class="tab active" aria-current="page">Ստուգիչ</a>
+        <a href="generator.html" class="tab">Գեներատոր</a>
       </div>
+      <div class="lang">
+        <a href="index-en.html" lang="en">EN</a>
+        <a href="index.html" class="active" aria-current="true">ՀՅ</a>
+      </div>
+    </nav>
+
+    <header class="brand">
+      <img src="cyberhubamlogo.jpg" alt="CyberHUB">
+      <h1>Գաղտնաբառի ուժի չափիչ</h1>
+      <p class="lead">Ստուգեք, թե որքան դժվար է կռահել գաղտնաբառը</p>
+    </header>
+
+    <div class="input-box">
+      <input id="password" spellcheck="false" autocomplete="off" type="password" placeholder="Մուտքագրեք գաղտնաբառը" aria-label="Գաղտնաբառ">
+      <button type="button" class="icon-btn show_hide" aria-pressed="false" aria-label="Ցույց տալ գաղտնաբառը">
+        <svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/></svg>
+      </button>
+    </div>
+
+    <div class="meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <p class="strength-label text" aria-live="polite"></p>
+
+    <div class="indicator">
       <p class="crack-time"></p>
       <ul class="feedback"></ul>
     </div>
-    <p>Զգուշացում․ գաղտնաբառի ուժի չափիչը ստեղծված է կրթական նպատակներով։ Այն խիստ սահմանափակ է և չի կարող դիտարկվել
+
+    <p class="note">Զգուշացում․ գաղտնաբառի ուժի չափիչը ստեղծված է կրթական նպատակներով։ Այն խիստ սահմանափակ է և չի կարող դիտարկվել
       որպես իսկապես ուժեղ գաղտնաբառ ստեղծելու գործիք։ Բացի այդ, թեև մենք Ձեր գործողությունների լոգեր չենք պահում, մի
-      կիրառեք այս էջը ձեր իրական գաղտնաբառերը ստուգելու համար։ </p>
-  </div>
+      կիրառեք այս էջը ձեր իրական գաղտնաբառերը ստուգելու համար։</p>
+  </main>
   <script src="vendor/zxcvbn/zxcvbn.js"></script>
-  <script src="script.js"></script>
+  <script src="script.js?v=3"></script>
 </body>
 
 </html>

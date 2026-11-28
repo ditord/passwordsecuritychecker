@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <title>Password Generator | CyberHUB</title>
-  <link rel="stylesheet" href="style.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css?v=3">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-2YZ7RWL4Y8"></script>
   <script>
@@ -17,46 +17,55 @@
 </head>
 
 <body>
-  <div class="container">
-    <p class="nav">
-      <span>
-        <a href="index-en.html" class="button">Checker</a>
-        <a href="generator-en.html" class="button current">Generator</a>
-      </span>
-      <span>
-        <a href="generator-en.html" class="button">En</a>
-        <a href="generator.html" class="button">Am</a>
-      </span>
-    </p>
+  <main class="container">
+    <nav class="topbar">
+      <div class="tabs">
+        <a href="index-en.html" class="tab">Checker</a>
+        <a href="generator-en.html" class="tab active" aria-current="page">Generator</a>
+      </div>
+      <div class="lang">
+        <a href="generator-en.html" class="active" aria-current="true">EN</a>
+        <a href="generator.html" lang="hy">ՀՅ</a>
+      </div>
+    </nav>
 
-    <div class="logo">
+    <header class="brand">
       <img src="cyberhubamlogo.jpg" alt="CyberHUB">
-    </div>
-    <h1 class="title">Password Generator</h1>
-    <form id="password-form" class="generator">
-      <label for="password-length">Password length:</label>
-      <input type="number" id="password-length" name="password-length" min="8" max="128" value="16" required>
+      <h1>Password Generator</h1>
+      <p class="lead">Create a random, strong password</p>
+    </header>
 
-      <fieldset>
-        <legend>Character types:</legend>
-        <label><input type="checkbox" id="include-uppercase" checked> Capital letters</label>
-        <label><input type="checkbox" id="include-lowercase" checked> Small letters</label>
-        <label><input type="checkbox" id="include-digits" checked> Digits</label>
-        <label><input type="checkbox" id="include-symbols" checked> Symbols</label>
+    <form id="password-form" class="generator">
+      <div>
+        <div class="result">
+          <output id="password-display" class="password-output" aria-live="polite"></output>
+          <button type="button" id="copy-password" class="btn">Copy</button>
+        </div>
+        <div class="meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <p id="password-strength" class="strength-label"></p>
+      </div>
+
+      <div class="field">
+        <label for="password-length">Length: <strong id="length-value">16</strong></label>
+        <input type="range" id="password-length" min="8" max="64" value="16">
+      </div>
+
+      <fieldset class="chips">
+        <legend>Character types</legend>
+        <div class="chip-row">
+          <label class="chip"><input type="checkbox" id="include-uppercase" checked> Capital letters</label>
+          <label class="chip"><input type="checkbox" id="include-lowercase" checked> Small letters</label>
+          <label class="chip"><input type="checkbox" id="include-digits" checked> Digits</label>
+          <label class="chip"><input type="checkbox" id="include-symbols" checked> Symbols</label>
+        </div>
       </fieldset>
 
-      <button type="submit" class="button">Generate password</button>
-      <p id="form-error" class="form-error"></p>
+      <p id="form-error" class="form-error" role="alert"></p>
+      <button type="submit" class="btn btn-primary">New password</button>
     </form>
-
-    <div class="result">
-      <code id="password-display"></code>
-      <button id="copy-password" class="button" style="display:none">Copy</button>
-    </div>
-    <p id="password-strength" class="password-strength"></p>
-  </div>
+  </main>
   <script src="vendor/zxcvbn/zxcvbn.js"></script>
-  <script src="generator.js"></script>
+  <script src="generator.js?v=3"></script>
 </body>
 
 </html>

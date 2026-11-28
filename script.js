@@ -2,30 +2,29 @@
 // Strength is estimated by zxcvbn (vendor/zxcvbn/zxcvbn.js), which runs entirely in the
 // browser: the password is never sent anywhere. The page language comes from <html lang>.
 
-const input = document.querySelector("input"),
+const input = document.getElementById("password"),
       showHide = document.querySelector(".show_hide"),
+      meter = document.querySelector(".meter"),
       indicator = document.querySelector(".indicator"),
-      iconText = document.querySelector(".icon-text"),
-      text = document.querySelector(".text"),
+      text = document.querySelector(".strength-label"),
       crackTime = document.querySelector(".crack-time"),
       feedbackList = document.querySelector(".feedback");
 
 const lang = document.documentElement.lang === "hy" ? "hy" : "en";
 
-// One entry per zxcvbn score (0-4).
+// One entry per zxcvbn score (0-4). Text colours are darker shades of the meter
+// colours in style.css so the label stays readable on white.
 const LEVELS = [
-  { color: "#FF4433", en: "Very weak password", hy: "Գաղտնաբառը շատ թույլ է" },
-  { color: "#FF6333", en: "Weak password", hy: "Գաղտնաբառը թույլ է" },
-  { color: "#cc8500", en: "Medium strength password", hy: "Միջին ամրության գաղտնաբառ է" },
-  { color: "#22C32A", en: "Strong password", hy: "Գաղտնաբառն ուժեղ է" },
-  { color: "#138A1A", en: "Very strong password", hy: "Գաղտնաբառը շատ ուժեղ է" },
+  { color: "#ce2c31", en: "Very weak password", hy: "Գաղտնաբառը շատ թույլ է" },
+  { color: "#cc4e00", en: "Weak password", hy: "Գաղտնաբառը թույլ է" },
+  { color: "#946800", en: "Medium strength password", hy: "Միջին ամրության գաղտնաբառ է" },
+  { color: "#218358", en: "Strong password", hy: "Գաղտնաբառն ուժեղ է" },
+  { color: "#18794e", en: "Very strong password", hy: "Գաղտնաբառը շատ ուժեղ է" },
 ];
 
-const NEUTRAL = "#A6A6A6";
-
 const UI = {
-  en: { crackLabel: "Estimated time to crack: " },
-  hy: { crackLabel: "Կոտրելու մոտավոր ժամանակը՝ " },
+  en: { crackLabel: "Estimated time to crack: ", show: "Show password", hide: "Hide password" },
+  hy: { crackLabel: "Կոտրելու մոտավոր ժամանակը՝ ", show: "Ցույց տալ գաղտնաբառը", hide: "Թաքցնել գաղտնաբառը" },
 };
 
 // Armenian translations of zxcvbn's feedback strings (English is zxcvbn's own text).
@@ -86,21 +85,13 @@ function formatDuration(seconds) {
   return lang === "hy" ? "դարեր" : "centuries";
 }
 
-function setColor(color) {
-  input.style.borderColor = color;
-  showHide.style.color = color;
-  iconText.style.color = color;
-}
-
 // Show & hide password
 showHide.addEventListener("click", () => {
-  if (input.type === "password") {
-    input.type = "text";
-    showHide.classList.replace("fa-eye-slash", "fa-eye");
-  } else {
-    input.type = "password";
-    showHide.classList.replace("fa-eye", "fa-eye-slash");
-  }
+  const show = input.type === "password";
+  input.type = show ? "text" : "password";
+  showHide.setAttribute("aria-pressed", String(show));
+  showHide.setAttribute("aria-label", show ? UI[lang].hide : UI[lang].show);
+  input.focus();
 });
 
 // "input" also fires on paste, drag-and-drop and autofill, unlike "keyup".
@@ -109,7 +100,9 @@ input.addEventListener("input", () => {
 
   if (val === "") {
     indicator.classList.remove("active");
-    setColor(NEUTRAL);
+    meter.removeAttribute("data-score");
+    text.textContent = "";
+    input.style.borderColor = "";
     return;
   }
 
@@ -117,8 +110,10 @@ input.addEventListener("input", () => {
   const level = LEVELS[result.score];
 
   indicator.classList.add("active");
+  meter.dataset.score = result.score;
   text.textContent = level[lang];
-  setColor(level.color);
+  text.style.color = level.color;
+  input.style.borderColor = level.color;
 
   crackTime.textContent =
     UI[lang].crackLabel + formatDuration(result.crack_times_seconds.offline_slow_hashing_1e4_per_second);
