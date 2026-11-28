@@ -9,16 +9,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Fontawesome CDN Link -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta2/css/all.min.css" />
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-158769086-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'UA-158769086-1');
-  </script>
-
 </head>
 
 <body>
@@ -42,11 +32,14 @@
         <i class="fas fa-exclamation-circle error_icon"></i>
         <h6 class="text"></h6>
       </div>
+      <p class="crack-time"></p>
+      <ul class="feedback"></ul>
     </div>
     <p>Warning: this password strength checker is intended for educational and training purposes only. Don't use it to
       generate real life passwords!</p>
   </div>
 
+  <script src="vendor/zxcvbn/zxcvbn.js"></script>
   <script src="script.js"></script>
 
 </body>
